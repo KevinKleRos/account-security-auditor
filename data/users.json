@@ -1,0 +1,71 @@
+[
+  {
+    "username": "anna_admin",
+    "role": "admin",
+    "active": true,
+    "mfa_enabled": true,
+    "last_login": "2026-12-26"
+  },
+  {
+    "username": "bo_admin",
+    "role": "admin",
+    "active": true,
+    "mfa_enabled": false,
+    "last_login": "2026-12-23"
+  },
+  {
+    "username": "cecilia_user",
+    "role": "user",
+    "active": true,
+    "mfa_enabled": true,
+    "last_login": "2026-12-18"
+  },
+  {
+    "username": "david_user",
+    "role": "user",
+    "active": true,
+    "mfa_enabled": false,
+    "last_login": "2026-12-13"
+  },
+  {
+    "username": "erik_91dagar",
+    "role": "user",
+    "active": true,
+    "mfa_enabled": true,
+    "last_login": "2026-09-28"
+  },
+  {
+    "username": "frida_90dagar",
+    "role": "user",
+    "active": true,
+    "mfa_enabled": true,
+    "last_login": "2026-09-29"
+  },
+  {
+    "username": "gustav_89dagar",
+    "role": "user",
+    "active": true,
+    "mfa_enabled": true,
+    "last_login": "2026-09-30"
+  },
+  {
+    "username": "hanna_inaktiv_admin",
+    "role": "admin",
+    "active": false,
+    "mfa_enabled": false,
+    "last_login": "2026-06-11"
+  },
+  {
+    "username": "ivar_admin_utan_mfa_falt",
+    "role": "admin",
+    "active": true,
+    "last_login": "2026-12-25"
+  },
+  {
+    "username": "jonna_ogiltigt_datum",
+    "role": "user",
+    "active": true,
+    "mfa_enabled": true,
+    "last_login": "2026-13-45"
+  }
+]
