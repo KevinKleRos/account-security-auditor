@@ -189,7 +189,7 @@ Projektet har utvecklats med hjälp av AI-verktyget Claude Code. Jag har inte sk
 - **Testutveckling:** testfall, gränsvärden och regressionstester.
 - **Kodgranskning:** en kritisk genomgång av hela projektet, där gränsfall provkördes.
 
-Koden och testerna har körts och kontrollerats, och ändringar har gjorts stegvis med en Git-commit per steg.
+Koden och testerna har körts och kontrollerats. Git-historiken ser ut så här: den första committen innehåller den ursprungliga fungerande implementationen med tester. De följande commits dokumenterar förbättrade tester, stöd för JSON med BOM och dokumentation.
 
 Kodgranskningen ledde konkret till tre förbättringar:
 
