@@ -264,6 +264,24 @@ class LoadUsersTests(TempDirTestCase):
         with self.assertRaises(DataLoadError):
             load_users(path)
 
+    def test_25_utf8_file_with_bom_is_loaded_with_unchanged_content(self):
+        accounts = [
+            make_account(username="åsa_admin", role="admin", mfa_enabled=False),
+            make_account(username="björn_användare", last_login="2026-12-01"),
+        ]
+        path = self.temp_path / "med_bom.json"
+        # utf-8-sig skriver BOM (EF BB BF) först i filen.
+        path.write_text(json.dumps(accounts, ensure_ascii=False), encoding="utf-8-sig")
+        self.assertTrue(path.read_bytes().startswith(b"\xef\xbb\xbf"))
+        self.assertEqual(load_users(path), accounts)
+
+    def test_25b_utf8_file_without_bom_is_still_loaded_with_unchanged_content(self):
+        accounts = [make_account(username="åsa_admin"), make_account(username="björn")]
+        path = self.temp_path / "utan_bom.json"
+        path.write_text(json.dumps(accounts, ensure_ascii=False), encoding="utf-8")
+        self.assertFalse(path.read_bytes().startswith(b"\xef\xbb\xbf"))
+        self.assertEqual(load_users(path), accounts)
+
     def test_valid_temp_file_is_loaded_unchanged(self):
         accounts = [make_account(username="a"), make_account(username="b")]
         path = self.write_json("ok.json", accounts)

@@ -11,12 +11,12 @@ class DataLoadError(Exception):
 
 
 def load_users(path):
-    """Läser en JSON-fil (UTF-8) och returnerar innehållet som en lista.
+    """Läser en JSON-fil (UTF-8, med eller utan BOM) och returnerar innehållet som en lista.
 
     Kastar DataLoadError med ett begripligt meddelande om något går fel.
     """
     try:
-        with open(path, "r", encoding="utf-8") as file:
+        with open(path, "r", encoding="utf-8-sig") as file:
             data = json.load(file)
     except FileNotFoundError:
         raise DataLoadError(f"Filen hittades inte: {path}")
